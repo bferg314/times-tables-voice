@@ -2,6 +2,8 @@
 
 A voice-enabled interactive web app for practicing multiplication times tables (0-12). Speak your answers and get instant feedback!
 
+**Try it at [timestables.tinyibex.com](https://timestables.tinyibex.com)**
+
 ## ⚠️ Browser Requirements
 
 **This app ONLY works in Chromium-based browsers** due to its dependency on the Web Speech Recognition API.
@@ -36,7 +38,7 @@ A voice-enabled interactive web app for practicing multiplication times tables (
 
 ### Prerequisites
 
-- Node.js 18+ and npm
+- Node.js 22.17+ and npm
 - A **Chromium-based browser** (Chrome, Edge, Brave, etc.)
 - A working microphone
 
@@ -84,21 +86,30 @@ npm run test:watch   # Unit tests in watch mode
 
 ### Technology Stack
 
-- **SvelteKit 2** - Full-stack framework
+- **SvelteKit 3** - Full-stack framework
 - **Svelte 5** - Component framework with reactive stores
 - **TypeScript** - Type safety
 - **Tailwind CSS 4** - Utility-first styling (CSS-first config in `src/app.css`)
-- **Vite 7** - Fast build tool
+- **Vite 8** - Fast build tool
 - **Vitest** - Unit tests for the scoring and speech-parsing logic
 - **Web Speech API** - Browser voice recognition (Chromium only)
 
 ## Deployment
 
-To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+The app builds to a Node server with [adapter-node](https://svelte.dev/docs/kit/adapter-node), set in `vite.config.ts`:
 
 ```sh
 npm run build
+node build           # http://localhost:3000
 ```
+
+Or run it in Docker with the included `Dockerfile` and `docker-compose.yml`:
+
+```sh
+docker compose up -d # http://localhost:3001
+```
+
+Browsers only allow the microphone over HTTPS or on `localhost`, so put it behind HTTPS to use it from other devices.
 
 > **Note**: Make sure users are aware of the browser requirements when deploying!
 
