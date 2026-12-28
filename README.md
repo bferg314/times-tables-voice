@@ -119,4 +119,4 @@ Contributions welcome! Please note that we cannot add Firefox support due to the
 
 ## License
 
-This project is private/educational.
+MIT. See [LICENSE](LICENSE).
